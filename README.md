@@ -54,6 +54,12 @@ Count only scored movements in periodic series during sleep. Exclude movements d
 
 [Inter-movement interval as a primary stable measure of periodic limb movements of sleep](https://pmc.ncbi.nlm.nih.gov/articles/PMC4744335/) · Introduction, periodic leg movements per hour of sleep.
 
+### Respiratory disturbance index
+
+14 apneas, 34 hypopneas and 12 respiratory effort-related arousals in 360 minutes give (14 + 34 + 12) × 60 / 360 = 10 events/h.
+
+[Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC2765300/)
+
 ## Scope of verification
 
 Example arithmetic and browser behavior are software checks. Clinical performance, usability with practicing physicians and effects on patient outcomes have not been established for this implementation.

@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id)
 const picker=[...document.querySelectorAll('.picker a')]
 const raw=i=>$('v'+i).value
 const set=(i,val)=>{$('v'+i).value=val}
-const fmt=x=>Number(x.toFixed(3)).toString()
+const fmt=x=>Number(x!==0&&Math.abs(x)<.001?x.toPrecision(3):x.toFixed(3)).toString()
 let active,current,last=null,demo=false,version=0
 function calculate(){
  version++
@@ -41,7 +41,7 @@ function calculate(){
  $('value').textContent=result
  $('summary').textContent=' '+current.unit
  $('copy').disabled=false
- const detail=[['Respiratory events',b+c],['Time awake in bed',fmt(b-a)+' min'],['EEG arousals',b],['Periodic movements',b]][active]
+ const detail=[['Respiratory events',b+c],['Time awake in bed',fmt(b-a)+' min'],['EEG arousals',b],['Periodic movements',b],['Respiratory events incl. RERAs',b+c+nums[3]]][active]
  for(const [k,v] of [detail,['Sleep hours',fmt(a/60)]]){
     const row=document.createElement('div')
     row.className='fact'
@@ -83,11 +83,11 @@ $('clear').onclick=()=>{
 $('copy').onclick=async()=>{
  if(last===null)return
  const n=version
- const text=(demo?'Example · ':'')+current.name+' — '+last+'\n'+current.fields.map(([label],i)=>label+' '+raw(i)).join(' · ')+'\n'+current.url
+ const text=(demo?'Example · ':'')+current.name+' — '+last+'\n'+current.fields.map(([label],i)=>label+' '+raw(i)).join(' · ')+($('checks').textContent?'\n'+$('checks').textContent:'')+'\n'+current.url
  try{await navigator.clipboard.writeText(text);if(n===version)$('copy').textContent='Copied'}
  catch{if(n===version){const r=document.createRange();r.selectNodeContents($('readout'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='Select and copy'}}
 }
-function route(){show(Math.max(0,models.findIndex(m=>location.hash==='#'+m.slug)))}
+function route(){show(Number(document.body.dataset.toolIndex))}
 addEventListener('hashchange',()=>{route();$('title').focus({preventScroll:true});if(innerWidth<761)$('work').scrollIntoView({block:'start'})})
 addEventListener('pageshow',e=>{if(e.persisted){$('hold').checked=false;show(active)}})
 route()
