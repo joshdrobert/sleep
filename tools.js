@@ -1,5 +1,5 @@
 const extras=$('extras'),checks=$('checks')
-function enhance(){
+function enhance(){document.getElementById('switcher').open=false;document.querySelector('#switcher summary').textContent='Switch calculator · '+current.name;
  const [pub,label,context]=links[active]
  $('more').href=pub.startsWith('http')?pub:'https://pubmed.ncbi.nlm.nih.gov/'+pub+'/'
  $('more').textContent=label+' ↗'
@@ -8,7 +8,7 @@ function enhance(){
  const button=(name,fn)=>{const b=document.createElement('button');b.textContent=name;b.type='button';b.onclick=fn;extras.append(b)}
  const head=t=>{const h=document.createElement('strong');h.textContent=t;extras.append(h)}
  const fill=(i,v)=>{if(!demo){set(i,v);calculate()}}
- if(specialty==='Sleep medicine'){
+ if(specialty==='Sleep medicine'&&hasSleep(active)){
   head('Enter sleep time as hours and minutes')
   const add=(label)=>{const el=document.createElement('label'),f=document.createElement('input');el.append(label,f);f.inputMode='numeric';f.autocomplete='off';extras.append(el);return f}
   const h=add('Hours'),m=add('Minutes')
@@ -37,7 +37,7 @@ function enhance(){
    if(region)region.onchange=()=>{fields.forEach(s=>s.selectedIndex=0);note.textContent=''}
    extras.append(note)
   }
- }else if(active===1){
+ }else if(specialty==='Interventional radiology'&&active===1){
   head('Convert scan interval')
   const l=document.createElement('label'),f=document.createElement('input')
   l.append('Elapsed days',f);extras.append(l);f.inputMode='numeric';f.autocomplete='off'
@@ -53,7 +53,7 @@ function verifyEntries(){
  let text=''
  const a=Number(raw(0)),b=Number(raw(1))
  if(last!==null){
- if(current.name==='SCORAD'&&a===0&&b>3)text='Check zero affected area against the intensity total. Dryness alone contributes at most three points.'
+ if(current.slug==='hvpg'&&a<b)text='Negative gradient. Check pressure labels and transducer zero.';if(current.name==='SCORAD'&&a===0&&b>3)text='Check zero affected area against the intensity total. Dryness alone contributes at most three points.'
  if(current.name==='IHS4'){const n=a+2*b+4*Number(raw(2));text='IHS4 severity · '+(n<=3?'Mild (≤3)':n<=10?'Moderate (4–10)':'Severe (≥11)')}
  if((current.name==='Apnea–hypopnea index'||current.name==='Respiratory disturbance index')&&b+Number(raw(2))>6*a)text='Check sleep minutes and event counts for adult scoring. Six hours is 360 minutes.'
  if(current.name==='Standardized future liver remnant'&&a>1267*b-794)text='Remnant exceeds the estimated total. Check volume in mL and body surface area in m².'

@@ -63,3 +63,93 @@ Count only scored movements in periodic series during sleep. Exclude movements d
 ## Scope of verification
 
 Example arithmetic and browser behavior are software checks. Clinical performance, usability with practicing physicians and effects on patient outcomes have not been established for this implementation.
+
+## Additional methods
+
+### [Time below 90%](t90/)
+
+100 × minutes below 90% / total sleep minutes
+
+Reproduce the example with Total sleep time (min) = 360, Sleep with SpO₂ below 90% (min) = 24. Expected output 6.667 % of sleep.
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC5276717/) · [Related evidence](https://pmc.ncbi.nlm.nih.gov/articles/PMC10649141/)
+
+### [Oxygen desaturation index](odi3/)
+
+60 × qualifying drops / sleep minutes
+
+Reproduce the example with Total sleep time (min) = 360, Qualifying desaturations = 72. Expected output 12 events/h.
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC10359192/) · [Related evidence](https://pmc.ncbi.nlm.nih.gov/articles/PMC11063702/)
+
+### [Central apnea index](central-apnea/)
+
+60 × central apneas / sleep minutes
+
+Reproduce the example with Total sleep time (min) = 360, Central apneas = 9. Expected output 1.5 events/h.
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC5586257/) · [Related evidence](https://pmc.ncbi.nlm.nih.gov/articles/PMC7733563/)
+
+### [Positional AHI ratio](positional/)
+
+Supine AHI / non-supine AHI
+
+Reproduce the example with Supine sleep (min) = 120, Supine apneas and hypopneas = 40, Non-supine sleep (min) = 240, Non-supine apneas and hypopneas = 20. Expected output 4 ×.
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC9978421/) · [Related evidence](https://pmc.ncbi.nlm.nih.gov/articles/PMC10359192/)
+
+### [REM predominance](rem-ratio/)
+
+REM AHI / non-REM AHI
+
+Reproduce the example with REM sleep (min) = 90, REM apneas and hypopneas = 18, Non-REM sleep (min) = 270, Non-REM apneas and hypopneas = 27. Expected output 2 ×.
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC3242688/) · [Related evidence](https://pmc.ncbi.nlm.nih.gov/articles/PMC4543259/)
+
+### [Mean sleep latency](mslt/)
+
+Sum of five nap latencies / 5
+
+Reproduce the example with Nap 1 latency (min) = 4, Nap 2 latency (min) = 6, Nap 3 latency (min) = 7, Nap 4 latency (min) = 8, Nap 5 latency (min) = 20. Expected output 9 min.
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC8726366/) · [Related evidence](https://pmc.ncbi.nlm.nih.gov/articles/PMC11609835/)
+
+### [Social jetlag](social-jetlag/)
+
+Absolute difference in local midsleep times, using the shorter interval across midnight
+
+Reproduce the example with Workday midpoint hour = 3, Workday midpoint minute = 15, Free-day midpoint hour = 5, Free-day midpoint minute = 45. Expected output 150 min.
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC8707256/) · [Related evidence](https://pmc.ncbi.nlm.nih.gov/articles/PMC10841532/)
+
+### [Respiratory event index](rei/)
+
+60 × (apneas + hypopneas) / valid monitoring minutes
+
+Reproduce the example with Valid monitoring time (min) = 420, Apneas = 12, Hypopneas = 44. Expected output 8 events/h.
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC4751418/) · [Related evidence](https://pmc.ncbi.nlm.nih.gov/articles/PMC10359192/)
+
+### [Movement arousal index](plmai/)
+
+60 × arousal-associated periodic movements / sleep minutes
+
+Reproduce the example with Total sleep time (min) = 360, Periodic limb movements associated with arousal = 21. Expected output 3.5 events/h.
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC6093310/) · [Related evidence](https://pmc.ncbi.nlm.nih.gov/articles/PMC8662505/)
+
+### [PAP usage](pap-usage/)
+
+100 × nights meeting duration / nights in observation period
+
+Reproduce the example with Nights in observation period = 30, Nights with at least four hours = 24. Expected output 80 % of nights.
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC5447296/) · [Related evidence](https://pmc.ncbi.nlm.nih.gov/articles/PMC6589354/)
+
+### [Sleep architecture](architecture/)
+
+Total sleep = N1 + N2 + N3 + REM. Stage share = 100 × stage / total
+
+Reproduce the example with Stage N1 (min) = 30, Stage N2 (min) = 180, Stage N3 (min) = 60, Stage REM (min) = 90. Expected output 360 min asleep.
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC4246141/) · [Related evidence](https://pmc.ncbi.nlm.nih.gov/articles/PMC5027356/)
