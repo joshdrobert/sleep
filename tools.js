@@ -17,6 +17,17 @@ function enhance(){document.getElementById('switcher').open=false;document.query
    if(!/^\d{1,2}$/.test(h.value)||!/^\d{1,2}$/.test(m.value)||+m.value>=60||h.value*60+(+m.value)>1440){note.textContent='Enter both fields, up to 24 h 00 min.';return}
    note.textContent='';fill(0,h.value*60+(+m.value));h.value=m.value=''
   });extras.append(note)
+  if(active===0){
+   head('Check the denominator')
+   const duration=add('Time in bed (min, optional)')
+   duration.id='bedTime'
+   duration.maxLength=8
+   duration.inputMode='decimal'
+   duration.oninput=()=>{calculate();verifyEntries()}
+   const hint=document.createElement('span')
+   hint.textContent='Compare the same events over time in bed. The main AHI always uses sleep time.'
+   extras.append(hint)
+  }
  }else if(specialty==='Dermatology'){
   if(active===0){head('Lesion weights');extras.append('Nodule × 1   ·   Abscess × 2   ·   Draining tunnel × 4')}
   if(active===1){head('Scalp contributions · select a region')
@@ -57,6 +68,18 @@ function verifyEntries(){
  if(current.name==='IHS4'){const n=a+2*b+4*Number(raw(2));text='IHS4 severity · '+(n<=3?'Mild (≤3)':n<=10?'Moderate (4–10)':'Severe (≥11)')}
  if((current.name==='Apnea–hypopnea index'||current.name==='Respiratory disturbance index')&&b+Number(raw(2))>6*a)text='Check sleep minutes and event counts for adult scoring. Six hours is 360 minutes.'
  if(current.name==='Standardized future liver remnant'&&a>1267*b-794)text='Remnant exceeds the estimated total. Check volume in mL and body surface area in m².'
+ }
+ if(active===0&&$('bedTime')){
+  const el=$('bedTime'),s=el.value.trim(),t=Number(s)
+  const bad=s!==''&&(!/^\d+(?:\.\d+)?$/.test(s)||t>1440||t<=0||($('v0').getAttribute('aria-invalid')==='false'&&a>t))
+  el.setAttribute('aria-invalid',String(bad&&!demo))
+  if(!demo&&bad){
+    text='Check time in bed. Enter at least the sleep duration and no more than 1440 minutes, or leave blank.'
+    $('copy').disabled=true
+  }else if(!demo&&s&&last!==null){
+    const events=b+Number(raw(2))
+    text+=(text?' ':'')+'Time in bed '+t+' min · Sleep efficiency '+fmt(100*a/t)+'%. Same events per hour in bed '+fmt(60*events/t)+' (sensitivity check only).'
+  }
  }
  checks.textContent=text;checks.hidden=!text
 }
